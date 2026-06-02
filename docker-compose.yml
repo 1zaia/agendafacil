@@ -1,0 +1,36 @@
+# Ambiente de desenvolvimento/demonstração local: aplicação + banco PostgreSQL.
+# Uso:  docker compose up --build   ->   http://localhost:3001
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: agendafacil-db
+    environment:
+      POSTGRES_USER: agenda
+      POSTGRES_PASSWORD: agenda
+      POSTGRES_DB: agendafacil
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agenda -d agendafacil"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    container_name: agendafacil-app
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      DATABASE_URL: postgres://agenda:agenda@db:5432/agendafacil
+    ports:
+      - "3001:3001"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

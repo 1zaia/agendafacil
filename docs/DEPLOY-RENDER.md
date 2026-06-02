@@ -5,6 +5,21 @@ com um banco **PostgreSQL gerenciado**. O plano gratuito atende ao trabalho.
 
 ---
 
+## ⚡ Caminho rápido (Blueprint) — recomendado
+O repositório já inclui um arquivo **`render.yaml`** que descreve o banco e a aplicação.
+Com ele, o deploy é quase automático:
+
+1. Garanta que o código está no GitHub (Passo 0 abaixo — já feito).
+2. Acesse <https://dashboard.render.com> e faça login (pode entrar com o GitHub).
+3. Clique em **New +** → **Blueprint**.
+4. Selecione o repositório `agendafacil` e clique em **Connect** → **Apply**.
+5. O Render cria o **PostgreSQL** + o **Web Service** e conecta a `DATABASE_URL` sozinho.
+6. Aguarde o status ficar **Live** e acesse a URL pública.
+
+> Se preferir fazer manualmente (entender cada etapa), siga os passos numerados abaixo.
+
+---
+
 ## Passo 0 — Subir o código para o GitHub
 O Render faz o deploy a partir de um repositório Git.
 
